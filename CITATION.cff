@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this research draft and the accompanying checks."
+title: "Roommate matchings at the exact two-thirds threshold"
+type: software
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+keywords:
+  - stable roommates
+  - k-stability
+  - majority stability
+  - NP-completeness
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Roommate matchings at the exact two-thirds threshold"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0

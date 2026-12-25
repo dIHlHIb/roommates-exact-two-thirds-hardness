@@ -1,0 +1,96 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=0.95in,top=0.94in,bottom=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Roommate matchings at the exact two-thirds threshold},pdfauthor={dIHlHIb}}
+\definecolor{accent}{HTML}{12665F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.09}
+\setlength{\emergencystretch}{2em}
+\newcommand{\bigtitle}[1]{{\sffamily\bfseries\LARGE #1\par}}
+\newcommand{\byline}[1]{{\sffamily\color{accent}#1\par}\medskip}
+\newcommand{\head}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\eqn}[1]{\par{\centering $\displaystyle #1$\par}}
+\newcommand{\refitem}[1]{\par{\small #1\par}}
+\begin{document}
+\bigtitle{Roommate matchings at the exact two-thirds threshold}
+\byline{dIHlHIb \quad 24 December 2026}
+\lead{Abstract.} Aziz, Cs\'aji and Cseh ask when a roommate matching can withstand every alternative that benefits at least a given fraction of the population. We prove NP-completeness at exactly two thirds, even for strict complete preferences whose first choices form disjoint directed triangles. In the reduction, satisfiability changes the optimum by one person.
+
+\head{1 \quad The question at equality}
+Each of $n$ people ranks acceptable partners, possibly with ties. A matching uses disjoint mutually acceptable pairs and may leave people single. Every acceptable partner is better than being single. For two matchings $M,N$ of an instance $I$, let
+\eqn{g(N,M)=|\{i:N(i)\succ_i M(i)\}|,\qquad b(I)=\min_M\max_N g(N,M).}
+Only strict gains count. A loss carries no penalty. A matching $M$ is $k$-stable if $g(N,M)<k$ for every $N$. In particular, exactly $k$ gains defeat it.
+
+\lead{Prior work.} Aziz, Cs\'aji and Cseh [1] introduced this criterion, extending Ashutosh Thakur's majority stability, where a challenge succeeds only if more than half gain. For roommates, their Table 3 lists hardness through $c=2/3$ for $k=cn$. Theorem 6.4(3) proves NP-completeness for fixed $0<c<2/3$. Section~7 conjectures polynomial solvability for $2/3\le c<5/6$.
+
+The distinction matters. Their padding adds cyclic triangles, each forcing two gains and protecting one first choice. On a disjoint union the component optima add, since both matchings can be chosen independently across components. Each triangle thus increases both $b$ and $2n/3$ by two, preserving their difference. The companion paper [2] gives $b(I)\le\lfloor 2n/3\rfloor$ for all inputs. This settles existence above two thirds but leaves equality open.
+
+\lead{Theorem.} Deciding $b(I)<2n/3$ is NP-complete even with strict complete lists whose first-choice arcs partition the vertices into directed triangles. On the outputs of a reduction from 3-SAT with $n=3t$, the optimum is $2t-1$ for satisfiable formulas and $2t$ otherwise.
+
+A polynomial algorithm at the lower endpoint conjectured in [1] would imply $\mathrm{P}=\mathrm{NP}$. Allowing ties or incomplete lists preserves hardness by inclusion.
+
+\lead{Membership in NP.} Given $M$, check its validity and give each acceptable pair weight equal to the number of its endpoints preferring it to their assignment in $M$. Singles in $N$ cannot gain. Thus the weight of $N$ is exactly $g(N,M)$. General maximum-weight matching verifies the strict inequality in polynomial time, also with ties [1, Theorem 6.1].
+\newpage
+\head{2 \quad Encoding a formula}
+Take a 3-SAT instance on $v$ variables with $m\ge 1$ clauses, each with three literal occurrences. Make $t=2m+v+6$ triangles. Each vertex ranks its cyclic successor first. The other local vertex is its predecessor. Indices within a triangle run from 0 to 2 modulo three. A whole triangle in a list means its members in index order. Append all unmentioned partners below the specified entries in any strict order. Writing the lists takes $O(n^2)$ time.
+
+\lead{Supply triangles.} Use one $D_i$ per clause, a triangle $V$ per variable, and $P,Q,R$. All rank the predecessor second. Members of any $V$ rank the block $R$ immediately afterwards.
+
+\lead{Clause triangles.} Position $r$ of $C_i$ represents occurrence $r$ of clause $i$. For that occurrence form the list $L=(V_1,V_0)$ if positive and $L=(V_2)$ if negative, using its own variable. Between successor and predecessor put the blocks
+\eqn{D_i\ L \quad (r=0,1),\qquad L\ D_i \quad (r=2).}
+
+\lead{Three more triangles.} Write $F_j$ in order $z_j\to p_j\to x_j\to z_j$ for $j=0,1,2$. Between successor and predecessor each vertex inserts
+\eqn{P\quad Q\quad D_1\quad \cdots\quad D_m\quad R_0.}
+Only $z_j$ prefixes this sequence with $z_{j+1},z_{j-1}$, still below $p_j$. Call the $C$ and $F$ triangles demands. There are $m+3$ demands but only $m+2$ supplies among the $D$'s, $P$ and $Q$.
+
+\head{3 \quad How a satisfying assignment saves one gain}
+Putting one internal edge of each triangle in $M$ protects one first choice per triangle, giving $b\le 2t$. In a supply ordered $a\to b\to c\to a$ with $ab$ in $M$, two gains force $bc$ in $N$. Indeed $a$ cannot gain and $b$ can improve only with $c$. This leaves only $a$ available to another triangle in $N$.
+
+Given a satisfying assignment, match $V_0$ to its successor for each false variable and $V_2$ to its successor for each true one. Put $R_1 R_2$ in $M$. In each clause choose a true occurrence $b$, with predecessor $a$ and successor $c$. Match $a$ to $b$, and $c$ to member 0 of $D_i$. Pair the remaining two members of $D_i$. Match each $z_j$ to $p_j$ and give $x_0,x_1,x_2$ the partners $P_0,Q_0,R_0$ respectively. Pair the remaining two members of each of $P,Q$. Leave any other vertices single.
+
+To attain $2t$, every triangle must contribute two gains. In a clause the winners must be $b,c$. They cannot pair together since $c$ prefers its current partner to $b$. Thus $b$ needs $D_i$ or $L$. The only potentially available member of that variable is outside $L$ because the literal is true. Likewise $p_j,x_j$ must gain but cannot pair, so $p_j$ needs a member of $P$, $Q$ or some $D_i$, or the vertex $R_0$. The forced edge $R_2 R_0$ excludes the last option. The $m+3$ demands would need distinct partners from $m+2$ supplies releasing at most one each. Hence $b(I)\le 2t-1$.
+\newpage
+\head{4 \quad Challenges against an arbitrary matching}
+Fix any $M$. Call a triangle split if it contains no edge of $M$, allowing singles. In an unsplit triangle write $a\to b\to c\to a$ with $ab$ in $M$.
+
+In each supply reserve an internal edge for $N$. If unsplit, take $bc$. Both gain since $c$ had neither local partner. If split, both ends of any internal edge gain, so we can leave any specified vertex free. Call the unused member a helper. A helper may have a partner in $M$ and need not gain in $N$.
+
+A demand can always give one gain internally by giving someone a missing first choice. Say it can use a helper if an unsplit demand's $b$ or any member of a split demand improves with it. This gives two gains in the demand. Pair the improving vertex to the helper and the other two to one another. In the unsplit case $c$ gets $a$. In the split case the tail of the internal arc gets its first choice.
+
+\lead{Lemma.} Take helpers $u,w$ from $P,Q$, choosing index 0 in a split supply. Using only the nine $F$ vertices and these helpers, at least five of the nine can gain. With any one additional vertex $d$ from any $D_i$, at least six can gain.
+
+\lead{Proof.} At most one $F$ vertex has a partner in $P$ ranked at least as high as $u$. An unsplit $P$ has at most one external partner in $M$, and in a split $P$ we chose the commonly best member. The same count holds for $Q,w$. Thus every split $F$ can use $u$, since $p,x$ lack their successors and only a partner in $P$ could prevent either from improving with $u$. Every unsplit $F$ can use any of $u,w,d$.
+
+If all three are split, two $z$'s improve together. Without a $z$ pair in $M$ any two work. With such a pair one endpoint prefers the third by cyclic order, and the third reciprocates. Pair those two improvers and use the corresponding two $p x$ edges, improving both $p$'s. The remaining triangle takes $u$, giving six.
+
+Otherwise choose an unsplit $F_k$. Give it $w$, give another $u$, and take one internal gain in the last, giving five. With $d$ available, let $F_k$ use $d$ and assign $w,u$ to the other two if either can use $w$.
+
+If neither can, both are split and all six members have partners at least as good as $w$. At most three have $P$ partners, at most one has a qualifying $Q$ partner, and only the two $z$'s could hold another $z$. These exhaust the possibilities. All counts are tight. The two $z$'s are paired together since they cannot both have $z_k$. Neither $p_k$ nor $x_k$ can hold a $P$ or qualifying $Q$ partner, so each lacking its successor improves with $w$.
+
+One paired $z$ prefers $z_k$. Give it $z_k$ and use its own $p x$ edge. The other split triangle takes $u$. If $z_k p_k$ is in $M$, give $w$ to $x_k$ and $d$ to $p_k$. If $p_k x_k$ is in $M$, give $w$ to $x_k$. If $x_k z_k$ is in $M$, give $w$ to $p_k$. In the latter two cases $z_k$ gains on the new edge, having had neither its successor nor another $z$. This gives six in every case. $\square$
+\newpage
+\head{5 \quad Recovering a truth assignment}
+Let $s=m+v+3$ be the number of supplies. Every clause can use its own $D_i$ helper, choosing index 0 for a split $D_i$. This follows immediately in an unsplit clause. In a split clause, positions 0 and 1 both lack their first choices and rank $D_i$ next. At most one holds a $D_i$ member at least as good as its helper, by the same count as for $P$. Combining the reserved edges, all clauses and the five gains of the lemma gives
+\eqn{2s+2m+5=2t-1.}
+This holds for every $M$ and proves the exact value in the satisfiable case.
+
+Suppose now the formula is unsatisfiable. If a split variable has a member matched to a clause vertex in $M$, choose that member as its helper. Match it in $N$ to the helper from $R$. It gains because all of $R$ precedes every clause partner. The other two variable members gain internally. Neither helper had another external duty in the preceding count. We have reached $2t$.
+
+Otherwise choose any helper in each split variable and use the forced choice in each unsplit one. Interpret indices 0 and 1 as false and 2 as true. Some clause is false. At each position of this clause the chosen variable helper belongs to $L$. An unsplit clause can use the helper for its predecessor holder.
+
+In a split false clause consider position 2. Its first choice is missing and $L$ comes next. If its variable is split, no member of that variable currently holds a clause partner. If the variable is unsplit with helper $V_j$, only $V_{j-1}$ could be a current external partner. For $j=0$ this is $V_2$, outside the positive list. For $j=1$ it is $V_0$, behind $V_1$. For $j=2$ it is $V_1$, outside the negative list. The improvement is always strict.
+
+Let this one clause take its variable helper. Its unused $D_i$ helper provides $d$ in the lemma, giving six gains. Other clauses keep their own helpers. All these edges are disjoint from one another and from the reserved edges. Thus $2s+2m+6=2t$ gains are possible against every $M$. This proves the theorem. $\square$
+
+\head{6 \quad Limits and checks}
+The gap of one is for the reduction outputs. All have $3\mid n$, so no rounding is needed. The proof uses no computation. The accompanying program certifies both bounds on five complete instances of sizes 27 and 33. The tests are finite and the proof has no formal verification. A December 2026 search found no earlier proof at equality but cannot establish priority.
+
+The proofs, programs and text were produced with heavy use of AI systems. One independent AI reviewer re-derived the proof and wrote the accompanying checker. No human expert or journal has reviewed this work.
+
+\refitem{[1] Haris Aziz, Gergely Cs\'aji and \'Agnes Cseh. Computational Complexity of $k$-stable Matchings. ACM Transactions on Economics and Computation 13(1), article 5, 2025. \url{https://doi.org/10.1145/3708507}}
+\refitem{[2] dIHlHIb. A sharp two-thirds bound for $k$-stable roommate matchings. Research draft, 2026.}
+\end{document}
