@@ -2,6 +2,8 @@
 
 Research draft by **dIHlHIb**, 24 December 2026. [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Exact checks](check.cpp)
 
+**Lean status.** NP-completeness itself is **not** proved in Lean. Lean proves the correctness of the reduction for every formula: the exact values 2t−1 and 2t, and satisfiability if and only if some matching resists 2n/3 improvements. Polynomial-time bounds, the hardness of the source problem and membership in NP are not formalized. See [Lean proof of the reduction](#lean-proof-of-the-reduction).
+
 ## Prior work
 
 [Aziz, Csáji and Cseh (2025)](https://doi.org/10.1145/3708507) call a matching *k-stable* if no other matching strictly improves the assignments of at least k people. This generalizes Ashutosh Thakur’s majority stability, where a challenge succeeds only if more than half gain. In the [journal article](https://cgi.cse.unsw.edu.au/~haziz/kstable.pdf), Table 3 lists NP-completeness for roommates through k = 2n/3. Theorem 6.4(3) proves hardness for fixed fractions strictly below 2/3. In [Section 7](https://cgi.cse.unsw.edu.au/~haziz/kstable.pdf#page=22) they conjecture polynomial solvability for 2/3 ≤ c < 5/6, where k = cn.
@@ -15,6 +17,10 @@ Can a matching keep **every** alternative below 2n/3 strict improvements? This i
 All acceptable partners rank above staying single. Either matching may leave people single. A loss never cancels somebody else's gain. Write b for the minimum, over starting matchings, of the largest number of people who can improve in one alternative.
 
 A formula with m three-literal clauses and v variables gives t = 2m + v + 6 triangles and n = 3t people. On these outputs b is exactly 2t−1 for satisfiable formulas and 2t for unsatisfiable formulas. The paper proves this without computation or the companion theorem.
+
+## Lean proof of the reduction
+
+Lean proves the reduction correct but not the NP-completeness theorem itself. With Lean 4.19.0 and Std, run `sh check.sh`. For arbitrary formulas with three literals per clause, `Room.endpoint` proves the equivalence with satisfiability and `Room.yes` and `Room.no` prove both exact optimum values. Lean uses one fixed strict completion of the preference tails, allows singles in both matchings and counts equality as a successful challenge. The complexity bounds and membership in NP remain outside Lean. See [coverage](STATUS.md).
 
 ## Reproduce the checks
 
@@ -45,7 +51,7 @@ The last line should read `All checks passed.`
 
 ## Limits
 
-The reduction uses n divisible by three. Its two exact values concern the constructed instances. The finite checks use small fixed inputs, exponential search and 64-bit vertex sets. They provide no general algorithm. The proof has no formal verification. A December 2026 literature search found no earlier proof at equality and cannot establish priority.
+The reduction uses n divisible by three. Its two exact values concern the constructed instances. The finite checks use small fixed inputs, exponential search and 64-bit vertex sets. They provide no general algorithm. Only the correctness of the reduction is formally verified. Its complexity bounds and membership in NP have no formal verification. A December 2026 literature search found no earlier proof at equality and cannot establish priority.
 
 The proofs, programs and text were produced with heavy use of AI systems. One independent AI reviewer re-derived the proof and wrote the accompanying checker. No human expert or journal has reviewed this work.
 
