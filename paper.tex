@@ -87,7 +87,7 @@ In a split false clause consider position 2. Its first choice is missing and $L$
 Let this one clause take its variable helper. Its unused $D_i$ helper provides $d$ in the lemma, giving six gains. Other clauses keep their own helpers. All these edges are disjoint from one another and from the reserved edges. Thus $2s+2m+6=2t$ gains are possible against every $M$. This proves the theorem. $\square$
 
 \head{6 \quad Limits and checks}
-The gap of one is for the reduction outputs. All have $3\mid n$, so no rounding is needed. The proof uses no computation. The accompanying program certifies both bounds on five complete instances of sizes 27 and 33. The tests are finite and the proof has no formal verification. A December 2026 search found no earlier proof at equality but cannot establish priority.
+The gap of one is for the reduction outputs. All have $3\mid n$, so no rounding is needed. The written argument is independent of the tests. The accompanying program certifies both bounds on five complete instances of sizes 27 and 33. For one fixed completion of the preference lists, Lean proves both optimum values and the equivalence with satisfiability for every formula (\texttt{Room.yes}, \texttt{Room.no} and \texttt{Room.endpoint}). The time bounds, hardness of 3-SAT and membership in NP remain outside the formal proof. A December 2026 search found no earlier proof at equality but cannot establish priority.
 
 The proofs, programs and text were produced with heavy use of AI systems. One independent AI reviewer re-derived the proof and wrote the accompanying checker. No human expert or journal has reviewed this work.
 

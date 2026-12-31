@@ -4,7 +4,7 @@ title: "Roommate matchings at the exact two-thirds threshold"
 type: software
 authors:
   - name: "dIHlHIb"
-version: "1.0.0"
+version: "1.0.1"
 keywords:
   - stable roommates
   - k-stability
